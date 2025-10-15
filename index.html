@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linka.com</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Linka.com</div>
+        <div class="search-bar">
+            <select id="categorySelect">
+                <option value="all">Todas as Categorias</option>
+                <option value="eletronicos">Eletrônicos</option>
+                <option value="moda">Moda</option>
+                <option value="casa">Casa e Cozinha</option>
+                <option value="esportes">Esportes</option>
+                <option value="livros">Livros</option>
+            </select>
+            <input type="text" placeholder="Buscar links...">
+            <button>Buscar</button>
+            <button class="advanced-search-btn"><span class="icon">⚙️</span>Filtros Avançados</button>
+        </div>
+        <div class="user-options">
+            <button class="login-btn"><span class="icon">👤</span>Entrar</button>
+            <a href="#"><span class="icon">❓</span>Ajuda</a>
+        </div>
+    </nav>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Entrar na Conta</h3>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="Digite seu e-mail">
+                <div class="error-message" id="emailError">Por favor, insira um e-mail válido.</div>
+            </div>
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" placeholder="Digite sua senha">
+                <div class="error-message" id="passwordError">A senha deve ter pelo menos 6 caracteres.</div>
+            </div>
+            <button id="loginSubmit">Entrar</button>
+        </div>
+    </div>
+
+    <div class="modal" id="advancedSearchModal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Busca Avançada</h3>
+            <div class="form-group">
+                <label for="minPrice">Preço Mínimo (R$)</label>
+                <input type="number" id="minPrice" placeholder="Ex.: 50">
+            </div>
+            <div class="form-group">
+                <label for="maxPrice">Preço Máximo (R$)</label>
+                <input type="number" id="maxPrice" placeholder="Ex.: 1000">
+            </div>
+            <div class="form-group">
+                <label for="condition">Condição</label>
+                <select id="condition">
+                    <option value="all">Todos</option>
+                    <option value="new">Novo</option>
+                    <option value="used">Usado</option>
+                </select>
+            </div>
+            <button onclick="alert('Busca avançada aplicada! (Funcionalidade de exemplo)')">Aplicar Filtros</button>
+        </div>
+    </div>
+
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Compartilhar Link</h3>
+            <div class="share-options">
+                <button class="share-btn" data-platform="twitter"><span class="icon">🐦</span>Twitter/X</button>
+                <button class="share-btn" data-platform="whatsapp"><span class="icon">📱</span>WhatsApp</button>
+                <button class="share-btn" data-platform="facebook"><span class="icon">📘</span>Facebook</button>
+                <button class="share-btn" data-platform="copy"><span class="icon">📋</span>Copiar Link</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="carousel">
+        <div class="carousel-container">
+            <div class="carousel-slide">
+                <img src="https://via.placeholder.com/1200x200?text=Promoção+1" alt="Promoção 1">
+                <div class="caption">Grande Liquidação de Eletrônicos!</div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://via.placeholder.com/1200x200?text=Promoção+2" alt="Promoção 2">
+                <div class="caption">Moda com Até 50% de Desconto!</div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://via.placeholder.com/1200x200?text=Promoção+3" alt="Promoção 3">
+                <div class="caption">Ofertas Exclusivas para Casa e Cozinha!</div>
+            </div>
+        </div>
+        <button class="carousel-btn prev-btn">❮</button>
+        <button class="carousel-btn next-btn">❯</button>
+        <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="sidebar">
+            <h3><span class="icon">🔍</span>Filtros</h3>
+            <div class="filter-count">Filtros selecionados: <span id="filterCount">0</span></div>
+            <details open>
+                <summary><span class="icon">💰</span>Preço</summary>
+                <ul>
+                    <li>
+                        <input type="checkbox" id="price1" name="price" value="0-100">
+                        <label for="price1">Até R$100</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="price2" name="price" value="100-500">
+                        <label for="price2">R$100 - R$500</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="price3" name="price" value="500+">
+                        <label for="price3">Acima de R$500</label>
+                    </li>
+                </ul>
+            </details>
+            <details open>
+                <summary><span class="icon">📦</span>Categoria</summary>
+                <ul>
+                    <li>
+                        <input type="checkbox" id="cat1" name="category" value="eletronicos">
+                        <label for="cat1">Eletrônicos</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="cat2" name="category" value="moda">
+                        <label for="cat2">Moda</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="cat3" name="category" value="casa">
+                        <label for="cat3">Casa e Cozinha</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="cat4" name="category" value="esportes">
+                        <label for="cat4">Esportes</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="cat5" name="category" value="livros">
+                        <label for="cat5">Livros</label>
+                    </li>
+                </ul>
+            </details>
+        </div>
+
+        <div class="content">
+            <div class="categories">
+                <h2>Categorias</h2>
+                <ul>
+                    <li>Eletrônicos</li>
+                    <li>Moda</li>
+                    <li>Casa e Cozinha</li>
+                    <li>Esportes</li>
+                    <li>Livros</li>
+                </ul>
+            </div>
+
+            <div class="offers">
+                <h2>Ofertas do Dia</h2>
+                <div class="product-card" data-id="smart-tv">
+                    <button class="favorite-btn">♡</button>
+                    <button class="share-btn-card">↗️</button>
+                    <img src="https://via.placeholder.com/200" alt="Oferta 1">
+                    <div class="product-info">
+                        <h3>Smart TV 4K</h3>
+                        <p>R$ 2.499,00</p>
+                        <p class="discount">20% OFF</p>
+                        <a href="https://example.com/smart-tv" target="_blank">Ver Oferta</a>
+                    </div>
+                </div>
+                <div class="product-card" data-id="console">
+                    <button class="favorite-btn">♡</button>
+                    <button class="share-btn-card">↗️</button>
+                    <img src="https://via.placeholder.com/200" alt="Oferta 2">
+                    <div class="product-info">
+                        <h3>Console de Videogame</h3>
+                        <p>R$ 1.799,00</p>
+                        <p class="discount">15% OFF</p>
+                        <a href="https://example.com/console" target="_blank">Ver Oferta</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products">
+                <h2>Produtos em Destaque</h2>
+                <div class="product-card" data-id="smartphone">
+                    <button class="favorite-btn">♡</button>
+                    <button class="share-btn-card">↗️</button>
+                    <img src="https://via.placeholder.com/200" alt="Produto 1">
+                    <div class="product-info">
+                        <h3>Smartphone XYZ</h3>
+                        <p>R$ 1.999,00</p>
+                        <a href="https://example.com/smartphone" target="_blank">Ver Produto</a>
+                    </div>
+                </div>
+                <div class="product-card" data-id="fone">
+                    <button class="favorite-btn">♡</button>
+                    <button class="share-btn-card">↗️</button>
+                    <img src="https://via.placeholder.com/200" alt="Produto 2">
+                    <div class="product-info">
+                        <h3>Fone de Ouvido Bluetooth</h3>
+                        <p>R$ 299,90</p>
+                        <a href="https://example.com/fone" target="_blank">Ver Produto</a>
+                    </div>
+                </div>
+                <div class="product-card" data-id="tenis">
+                    <button class="favorite-btn">♡</button>
+                    <button class="share-btn-card">↗️</button>
+                    <img src="https://via.placeholder.com/200" alt="Produto 3">
+                    <div class="product-info">
+                        <h3>Tênis Esportivo</h3>
+                        <p>R$ 199,90</p>
+                        <a href="https://example.com/tenis" target="_blank">Ver Produto</a>
+                    </div>
+                </div>
+                <div class="product-card" data-id="livro">
+                    <button class="favorite-btn">♡</button>
+                    <button class="share-btn-card">↗️</button>
+                    <img src="https://via.placeholder.com/200" alt="Produto 4">
+                    <div class="product-info">
+                        <h3>Livro Best-Seller</h3>
+                        <p>R$ 49,90</p>
+                        <a href="https://example.com/livro" target="_blank">Ver Produto</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="saved-links">
+                <h2>Links Salvos</h2>
+                <div id="savedLinksContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Linka.com. Todos os direitos reservados.</p>
+        <p>
+            <a href="#">Sobre Nós</a> |
+            <a href="#">Termos de Uso</a> |
+            <a href="#">Política de Privacidade</a>
+        </p>
+    </footer>
+
+    <script>
+        // Carousel Script
+        const carouselContainer = document.querySelector('.carousel-container');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentIndex = 0;
+
+        function updateCarousel() {
+            carouselContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateCarousel();
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+            });
+        });
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+        }, 5000);
+
+        // Filter Count Script
+        const checkboxes = document.querySelectorAll('.sidebar input[type="checkbox"]');
+        const filterCount = document.getElementById('filterCount');
+
+        function updateFilterCount() {
+            const checkedCount = document.querySelectorAll('.sidebar input[type="checkbox"]:checked').length;
+            filterCount.textContent = checkedCount;
+        }
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateFilterCount);
+        });
+
+        updateFilterCount();
+
+        // Advanced Search Modal Script
+        const advancedSearchBtn = document.querySelector('.advanced-search-btn');
+        const advancedSearchModal = document.getElementById('advancedSearchModal');
+        const advancedCloseBtn = advancedSearchModal.querySelector('.close-btn');
+
+        advancedSearchBtn.addEventListener('click', () => {
+            advancedSearchModal.style.display = 'flex';
+        });
+
+        advancedCloseBtn.addEventListener('click', () => {
+            advancedSearchModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === advancedSearchModal) {
+                advancedSearchModal.style.display = 'none';
+            }
+        });
+
+        // Login Modal Script
+        const loginBtn = document.querySelector('.login-btn');
+        const loginModal = document.getElementById('loginModal');
+        const loginCloseBtn = loginModal.querySelector('.close-btn');
+        const loginSubmit = document.getElementById('loginSubmit');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+        });
+
+        loginCloseBtn.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            emailInput.value = '';
+            passwordInput.value = '';
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+                emailInput.value = '';
+                passwordInput.value = '';
+                emailError.style.display = 'none';
+                passwordError.style.display = 'none';
+            }
+        });
+
+        loginSubmit.addEventListener('click', () => {
+            let isValid = true;
+
+            // Simple email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(emailInput.value)) {
+                emailError.style.display = 'block';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+            }
+
+            // Password length validation
+            if (passwordInput.value.length < 6) {
+                passwordError.style.display = 'block';
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+            }
+
+            if (isValid) {
+                alert('Login bem-sucedido! (Funcionalidade de exemplo)');
+                loginModal.style.display = 'none';
+                emailInput.value = '';
+                passwordInput.value = '';
+            }
+        });
+
+        // Favorites System
+        const favoriteButtons = document.querySelectorAll('.favorite-btn');
+        const savedLinksContainer = document.getElementById('savedLinksContainer');
+
+        // Sample product data for favorites and sharing
+        const products = {
+            'smart-tv': {
+                title: 'Smart TV 4K',
+                price: 'R$ 2.499,00',
+                discount: '20% OFF',
+                url: 'https://example.com/smart-tv',
+                img: 'https://via.placeholder.com/200'
+            },
+            'console': {
+                title: 'Console de Videogame',
+                price: 'R$ 1.799,00',
+                discount: '15% OFF',
+                url: 'https://example.com/console',
+                img: 'https://via.placeholder.com/200'
+            },
+            'smartphone': {
+                title: 'Smartphone XYZ',
+                price: 'R$ 1.999,00',
+                url: 'https://example.com/smartphone',
+                img: 'https://via.placeholder.com/200'
+            },
+            'fone': {
+                title: 'Fone de Ouvido Bluetooth',
+                price: 'R$ 299,90',
+                url: 'https://example.com/fone',
+                img: 'https://via.placeholder.com/200'
+            },
+            'tenis': {
+                title: 'Tênis Esportivo',
+                price: 'R$ 199,90',
+                url: 'https://example.com/tenis',
+                img: 'https://via.placeholder.com/200'
+            },
+            'livro': {
+                title: 'Livro Best-Seller',
+                price: 'R$ 49,90',
+                url: 'https://example.com/livro',
+                img: 'https://via.placeholder.com/200'
+            }
+        };
+
+        // Load favorites from localStorage
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+
+        function updateFavorites() {
+            savedLinksContainer.innerHTML = '';
+            if (favorites.length === 0) {
+                savedLinksContainer.innerHTML = '<p style="color: #e0e0e0; font-size: 14px;">Nenhum link salvo.</p>';
+                return;
+            }
+
+            favorites.forEach(id => {
+                const product = products[id];
+                if (product) {
+                    const card = document.createElement('div');
+                    card.classList.add('link-card');
+                    card.setAttribute('data-id', id);
+                    card.innerHTML = `
+                        <button class="favorite-btn favorited">♥</button>
+                        <button class="share-btn-card">↗️</button>
+                        <img src="${product.img}" alt="${product.title}">
+                        <div class="link-info">
+                            <h3>${product.title}</h3>
+                            <p>${product.price}</p>
+                            ${product.discount ? `<p class="discount">${product.discount}</p>` : ''}
+                            <a href="${product.url}" target="_blank">Visitar Link</a>
+                        </div>
+                    `;
+                    savedLinksContainer.appendChild(card);
+                }
+            });
+
+            // Add event listeners to favorite and share buttons in saved links
+            savedLinksContainer.querySelectorAll('.favorite-btn').forEach(btn => {
+                btn.addEventListener('click', () => toggleFavorite(btn));
+            });
+            savedLinksContainer.querySelectorAll('.share-btn-card').forEach(btn => {
+                btn.addEventListener('click', () => openShareModal(btn));
+            });
+        }
+
+        function toggleFavorite(button) {
+            const card = button.closest('.product-card, .link-card');
+            const id = card.getAttribute('data-id');
+            const isFavorited = favorites.includes(id);
+
+            if (isFavorited) {
+                favorites = favorites.filter(favId => favId !== id);
+                button.classList.remove('favorited');
+                button.textContent = '♡';
+                alert('Link removido dos favoritos!');
+            } else {
+                favorites.push(id);
+                button.classList.add('favorited');
+                button.textContent = '♥';
+                alert('Link adicionado aos favoritos!');
+            }
+
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavorites();
+        }
+
+        // Initialize favorite buttons
+        favoriteButtons.forEach(button => {
+            const id = button.closest('.product-card').getAttribute('data-id');
+            if (favorites.includes(id)) {
+                button.classList.add('favorited');
+                button.textContent = '♥';
+            }
+            button.addEventListener('click', () => toggleFavorite(button));
+        });
+
+        // Share System
+        const shareButtons = document.querySelectorAll('.share-btn-card');
+        const shareModal = document.getElementById('shareModal');
+        const shareCloseBtn = shareModal.querySelector('.close-btn');
+        const shareOptionButtons = document.querySelectorAll('.share-btn');
+        let currentShareProduct = null;
+
+        function openShareModal(button) {
+            const card = button.closest('.product-card, .link-card');
+            const id = card.getAttribute('data-id');
+            currentShareProduct = products[id];
+
+            if (navigator.share) {
+                // Use Web Share API if available
+                navigator.share({
+                    title: currentShareProduct.title,
+                    text: `Confira este produto: ${currentShareProduct.title} por ${currentShareProduct.price}!`,
+                    url: currentShareProduct.url
+                }).catch(err => console.log('Erro ao compartilhar:', err));
+            } else {
+                // Fallback to modal
+                shareModal.style.display = 'flex';
+            }
+        }
+
+        shareButtons.forEach(button => {
+            button.addEventListener('click', () => openShareModal(button));
+        });
+
+        shareCloseBtn.addEventListener('click', () => {
+            shareModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === shareModal) {
+                shareModal.style.display = 'none';
+            }
+        });
+
+        shareOptionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const platform = button.getAttribute('data-platform');
+                const shareUrl = currentShareProduct.url;
+                const shareText = `Confira este produto: ${currentShareProduct.title} por ${currentShareProduct.price}! ${shareUrl}`;
+
+                if (platform === 'twitter') {
+                    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, '_blank');
+                } else if (platform === 'whatsapp') {
+                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
+                } else if (platform === 'facebook') {
+                    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank');
+                } else if (platform === 'copy') {
+                    navigator.clipboard.writeText(shareUrl).then(() => {
+                        alert('Link copiado para a área de transferência!');
+                    });
+                }
+                shareModal.style.display = 'none';
+            });
+        });
+
+        // Initial render of saved links
+        updateFavorites();
+    </script>
+</body>
+</html>
